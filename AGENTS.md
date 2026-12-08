@@ -18,6 +18,8 @@ valida, publica a imagem e executa o job `deploy` no servidor de produção. Por
 - Nenhum agente faz merge ou push na `main`.
 - O merge só acontece com autorização explícita do Anderson, CI verde, revisão cruzada aprovada
   e janela combinada, mesmo quando o PR muda só documentação.
+- O plano de deploy (imagem/SHA em execução, backup, validação e rollback) é escrito e revisado
+  **antes** do merge, porque o merge é o evento que dispara o deploy.
 - Registre a imagem/SHA anterior antes do merge para permitir rollback.
 
 ## Regras obrigatórias

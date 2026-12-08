@@ -34,12 +34,12 @@ Regra: um item tem **uma** label de agente por vez. Para trocar de dono, o Ander
    - Claude: peça a revisão do PR numa sessão do Claude informando o link do PR.
    O revisor registra o veredito (**aprovado / aprovado com ressalvas / mudanças necessárias**) e o
    SHA revisado. Se houver um novo commit depois da revisão, a revisão vale só até aquele SHA.
-5. **Merge:** só o Anderson faz, depois de CI verde e revisão cruzada aprovada. **Neste repositório
-   o merge na `main` dispara deploy automático em produção**, então o merge é também a janela de deploy:
-   registre a imagem/SHA anterior antes e valide depois (passo 7).
-6. **Deploy (quando houver):** um agente escreve o plano (alvo, SHA/imagem, backup, passos,
-   validação, rollback). O outro revisa o plano. O Anderson autoriza a janela e executa ou
-   manda executar.
+5. **Plano de deploy (antes do merge):** neste repositório o merge na `main` dispara deploy automático em produção.
+   Por isso, sempre, inclusive para mudanças só de documentação, um agente escreve o plano **antes do merge** (imagem/SHA em execução,
+   backup, passos, validação e rollback) e o outro revisa. O plano revisado é pré-requisito da
+   autorização.
+6. **Merge = janela de deploy:** só o Anderson faz o merge, depois de CI verde, revisão cruzada
+   aprovada e plano de deploy revisado, numa janela que ele autoriza.
 7. **Validação pós-deploy:** cada agente valida de forma independente e registra a evidência
    em `docs/validacoes/AAAA-MM-DD-portfolio-<assunto>.md` (copie o
    [TEMPLATE](validacoes/TEMPLATE.md)). Divergência entre as duas validações bloqueia o aceite.
@@ -47,8 +47,8 @@ Regra: um item tem **uma** label de agente por vez. Para trocar de dono, o Ander
 
 ## Estados de uma mudança
 
-`proposta → desenvolvimento → CI verde → revisão cruzada → merge → imagem publicada →
-deploy conferido → validação dupla → aceite`
+`proposta → desenvolvimento → CI verde → revisão cruzada → plano de deploy revisado →
+autorização → merge (dispara publicação/deploy) → deploy conferido → validação dupla → aceite`
 
 Nenhum estado implica o seguinte. Em especial: merge ≠ deploy ≠ aceite.
 
