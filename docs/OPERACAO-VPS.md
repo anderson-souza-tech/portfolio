@@ -77,7 +77,7 @@ O portfólio não utiliza banco de dados e não possui volume de dados da aplica
 ## 5. Acesso à VPS
 
 ```bash
-ssh devapp-01   # alias do ~/.ssh/config com host, usuário, porta SSH e chave
+ssh <alias-ssh-configurado>   # alias do ~/.ssh/config com host, usuário, porta SSH e chave
 cd /opt/devsystem
 pwd
 ```
@@ -380,7 +380,7 @@ Esses comandos podem deixar o site indisponível, interromper o Traefik, elimina
 ## 18. Resumo de emergência
 
 ```bash
-ssh devapp-01   # alias do ~/.ssh/config com host, usuário, porta SSH e chave
+ssh <alias-ssh-configurado>   # alias do ~/.ssh/config com host, usuário, porta SSH e chave
 cd /opt/devsystem
 docker ps --filter name=devsystem-portfolio
 docker logs --since=15m --tail=100 devsystem-portfolio
