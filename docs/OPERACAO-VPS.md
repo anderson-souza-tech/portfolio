@@ -77,7 +77,7 @@ O portfólio não utiliza banco de dados e não possui volume de dados da aplica
 ## 5. Acesso à VPS
 
 ```bash
-ssh devsystem@2.25.67.96
+ssh devapp-01   # alias do ~/.ssh/config com host, usuário, porta SSH e chave
 cd /opt/devsystem
 pwd
 ```
@@ -174,7 +174,7 @@ Execuções: `https://github.com/anderson-souza-tech/portfolio/actions`.
 
 | Variável | Valor |
 |---|---|
-| `DEPLOY_PORT` | `22` |
+| `DEPLOY_PORT` | porta SSH do servidor (definida na variável; não publicar o valor aqui) |
 | `DEPLOY_PATH` | `/opt/devsystem` |
 | `HTTP_PORT` | `8080` |
 
@@ -268,7 +268,7 @@ O Traefik emite e renova o certificado usando o resolver `letsencrypt`.
 sudo ufw status numbered
 ```
 
-Portas previstas: `22/tcp`, `80/tcp` e `443/tcp`. A porta 8080 não deve ser publicada externamente.
+Portas previstas: a porta SSH configurada no servidor (a mesma de `DEPLOY_PORT`), `80/tcp` e `443/tcp`. O deploy não usa a porta 22. A porta 8080 não deve ser publicada externamente.
 
 ## 12. Desenvolvimento local
 
@@ -380,7 +380,7 @@ Esses comandos podem deixar o site indisponível, interromper o Traefik, elimina
 ## 18. Resumo de emergência
 
 ```bash
-ssh devsystem@2.25.67.96
+ssh devapp-01   # alias do ~/.ssh/config com host, usuário, porta SSH e chave
 cd /opt/devsystem
 docker ps --filter name=devsystem-portfolio
 docker logs --since=15m --tail=100 devsystem-portfolio
