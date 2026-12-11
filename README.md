@@ -180,7 +180,7 @@ Configure em **Settings > Secrets and variables > Actions**:
 
 | Variable opcional | Padrão | Finalidade |
 |---|---:|---|
-| `DEPLOY_PORT` | `22` | Porta SSH |
+| `DEPLOY_PORT` | porta SSH do servidor (não é a 22; valor só na variável) | Porta SSH |
 | `DEPLOY_PATH` | `/opt/devsystem` | Diretório operacional na VPS |
 | `HTTP_PORT` | `8080` | Porta local usada no health check |
 
